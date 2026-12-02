@@ -1,0 +1,29 @@
+schemaVersion: 1
+runtimeMode: approval-required
+limits:
+  maxFixRounds: 3
+  askTimeoutMs: 1800000
+  ciTimeoutMs: 1800000
+  agentTimeoutMs: 900000
+  verifyTimeoutMs: 180000
+  runTimeoutMs: 7200000
+checks:
+  toolchain: node-npm-offline
+  image: node@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
+  build: [label.mjs]
+  testFiles: ['**/*.test.mjs']
+  testConfig: ['**/test/**', '**/tests/**', '**/test-utils/**']
+requiredChecks:
+  - name: phase0-verify
+    appId: 15368
+riskPaths:
+  dependencies: ['lifecycle-probe/**']
+  security: ['**/auth/**', '**/crypto/**']
+  payments: ['**/payments/**']
+  data-migration: ['**/migrations/**']
+  public-api: ['**/openapi.*']
+  infrastructure: ['**/Dockerfile', '**/terraform/**']
+criticPaths: []
+modelOptions:
+  codex:
+    reasoningEffort: [low, medium, high]
