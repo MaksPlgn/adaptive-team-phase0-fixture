@@ -1,0 +1,14 @@
+{
+  "name": "ait-phase0-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check label.mjs",
+    "test": "node --test",
+    "postinstall": "node -e \"require('node:fs').writeFileSync('project-lifecycle-ran', '')\""
+  },
+  "dependencies": {
+    "phase0-lifecycle-probe": "file:lifecycle-probe"
+  }
+}

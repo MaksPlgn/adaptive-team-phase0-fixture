@@ -1,0 +1,8 @@
+{
+  "name": "phase0-lifecycle-probe",
+  "version": "1.0.0",
+  "main": "index.cjs",
+  "scripts": {
+    "postinstall": "node -e \"require('node:fs').writeFileSync('dependency-lifecycle-ran', '')\""
+  }
+}
